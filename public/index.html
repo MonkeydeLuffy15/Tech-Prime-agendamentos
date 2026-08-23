@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tech Prime | Agendamentos</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main id="login-screen" class="login-screen">
+    <form id="login-form" class="login-panel">
+      <p class="eyebrow"><span class="brand-tech">Tech</span><span class="brand-prime">Prime</span> / Central</p>
+      <h1>Entrar na central</h1>
+      <p class="login-description">Acesse os agendamentos da Tech Prime.</p>
+      <label class="login-label" for="login-email">E-mail</label>
+      <input id="login-email" class="login-input" type="email" autocomplete="username" required>
+      <label class="login-label" for="login-password">Senha</label>
+      <input id="login-password" class="login-input" type="password" autocomplete="current-password" required>
+      <button class="button secondary login-button" type="submit">Entrar</button>
+      <p id="login-feedback" class="login-feedback" role="alert"></p>
+    </form>
+  </main>
+
+  <main id="app-screen" class="shell hidden">
+    <header class="topbar">
+      <div class="heading-block">
+        <div class="brand-row">
+          <img class="central-image" src="/tech-prime-imagem.jpeg" alt="Computador Tech Prime">
+          <p class="eyebrow"><span class="brand-tech">Tech</span><span class="brand-prime">Prime</span> / Central</p>
+        </div>
+        <h1>Agendamentos</h1>
+      </div>
+      <div class="header-actions"><button id="refresh-button" class="button secondary" type="button">Atualizar lista</button><button id="logout-button" class="button logout" type="button">Sair</button></div>
+    </header>
+
+    <section class="metrics" aria-label="Resumo">
+      <div class="metric"><span>Total</span><strong id="total-count">0</strong></div>
+      <div class="metric"><span>Pendentes</span><strong id="pending-count">0</strong></div>
+      <div class="metric"><span>Confirmados</span><strong id="confirmed-count">0</strong></div>
+      <div class="metric"><span>Concluídos</span><strong id="completed-count">0</strong></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-heading">
+        <div><p class="eyebrow">AGENDA AO VIVO</p><h2>Solicitações recentes</h2></div>
+      </div>
+      <p id="feedback" class="feedback" role="status"></p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Cliente</th><th>Serviço</th><th>Data e hora</th><th>Status</th><th>Arquivo</th><th></th></tr></thead>
+          <tbody id="appointments-list"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
